@@ -1,9 +1,10 @@
-[gd_scene load_steps=10 format=4 uid="uid://c6hcnt8pxke3m"]
+[gd_scene load_steps=11 format=4 uid="uid://c6hcnt8pxke3m"]
 
 [ext_resource type="Texture2D" uid="uid://mliylldje5s4" path="res://DungeonCrawler/Assets/tilemap_packed.png" id="1_wo87p"]
 [ext_resource type="PackedScene" uid="uid://bn7k7tjvhciw7" path="res://DungeonCrawler/Scenes/Player.tscn" id="2_ffq2w"]
 [ext_resource type="PackedScene" uid="uid://o11c7qq56jxf" path="res://DungeonCrawler/Scenes/EnemySpawner.tscn" id="3_s5rse"]
 [ext_resource type="PackedScene" uid="uid://d3panpvwh7pns" path="res://DungeonCrawler/Scenes/Potion.tscn" id="4_8km41"]
+[ext_resource type="PackedScene" uid="uid://dq1lod500b5nc" path="res://Arcade/Scenes/back_button.tscn" id="5_tqoff"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_0gnk7"]
 vertices = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -454,3 +455,9 @@ position = Vector2(-224, -12)
 
 [node name="potion4" parent="." instance=ExtResource("4_8km41")]
 position = Vector2(-83, 196)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="back_button" parent="CanvasLayer" instance=ExtResource("5_tqoff")]
+offset_right = 44.0
+offset_bottom = 44.0

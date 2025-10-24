@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3 uid="uid://df1fs3xk6i768"]
 
-[ext_resource type="Script" path="res://Pachinko/Scripts/pachinko_game.gd" id="1_rk817"]
+[ext_resource type="Script" uid="uid://bsdm6lgl13w0f" path="res://Pachinko/Scripts/pachinko_game.gd" id="1_rk817"]
 [ext_resource type="PackedScene" uid="uid://ne81jo88w0ym" path="res://Pachinko/Scenes/Pointer.tscn" id="2_pp11s"]
 [ext_resource type="PackedScene" uid="uid://w6tx7dsqutn5" path="res://Pachinko/Scenes/BasePin.tscn" id="3_cekkp"]
 [ext_resource type="Texture2D" uid="uid://dg00j5v15jtmc" path="res://Pachinko/Assets/background.png" id="4_bju4o"]
@@ -25,6 +25,7 @@ max_attempts = 10
 layer = -1
 
 [node name="CanvasModulate" type="CanvasModulate" parent="Background"]
+visible = false
 z_as_relative = false
 color = Color(0, 0, 0, 1)
 

@@ -1,9 +1,15 @@
-[gd_scene load_steps=6 format=3 uid="uid://cg34ap3mcnvgh"]
+[gd_scene load_steps=12 format=3 uid="uid://cg34ap3mcnvgh"]
 
 [ext_resource type="Texture2D" uid="uid://cqicingyy0g10" path="res://Arcade/Assets/SlotmachineBackground.jpg" id="1_0p6pv"]
+[ext_resource type="Script" uid="uid://cvm3sd6sar8ae" path="res://Arcade/Scripts/arcane_menu.gd" id="1_oe4vh"]
+[ext_resource type="PackedScene" uid="uid://c2pnd1hutxjrv" path="res://Slotmachine/Scenes/Slotmachine.tscn" id="2_bdsxn"]
 [ext_resource type="PackedScene" uid="uid://d2i2kqm6gyuqt" path="res://Arcade/Scenes/start_game_button.tscn" id="2_rjaau"]
+[ext_resource type="PackedScene" uid="uid://df1fs3xk6i768" path="res://Pachinko/Scenes/Game.tscn" id="3_fkym2"]
 [ext_resource type="PackedScene" uid="uid://ssafe378feec" path="res://Arcade/Scenes/next_game_button.tscn" id="3_rkxpo"]
-[ext_resource type="Shader" path="res://Arcade/Assets/edge.gdshader" id="4_v0kwf"]
+[ext_resource type="Texture2D" uid="uid://cxosihmrx18a4" path="res://Arcade/Assets/pachinko.png" id="4_qc0uw"]
+[ext_resource type="Shader" uid="uid://g510rgrcngit" path="res://Arcade/Assets/edge.gdshader" id="4_v0kwf"]
+[ext_resource type="PackedScene" uid="uid://c6hcnt8pxke3m" path="res://DungeonCrawler/Scenes/Game.tscn" id="4_v0r1i"]
+[ext_resource type="Texture2D" uid="uid://duyha6d5pqv83" path="res://Arcade/Assets/dungeoncrawler.png" id="7_v0r1i"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4kyy5"]
 shader = ExtResource("4_v0kwf")
@@ -29,38 +35,96 @@ shader_parameter/clip_warp = false
 shader_parameter/vignette_intensity = 0.4
 shader_parameter/vignette_opacity = 0.5
 
-[node name="arcade_machine" type="Node2D"]
+[node name="arcade_machine" type="Control" node_paths=PackedStringArray("background")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oe4vh")
+games = Array[PackedScene]([ExtResource("2_bdsxn"), ExtResource("3_fkym2"), ExtResource("4_v0r1i")])
+images = Array[Texture2D]([ExtResource("1_0p6pv"), ExtResource("4_qc0uw"), ExtResource("7_v0r1i")])
+background = NodePath("Background")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-top_level = true
-visibility_layer = 16385
-material = SubResource("ShaderMaterial_4kyy5")
-offset_right = 1150.0
-offset_bottom = 638.0
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(582, 269)
-scale = Vector2(0.757282, 0.757282)
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("1_0p6pv")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -118.0
+offset_top = 15.0
+offset_right = 119.0
+offset_bottom = 99.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 61
+text = "ARCADE"
 
 [node name="start_game" parent="." instance=ExtResource("2_rjaau")]
-offset_left = 547.0
-offset_top = 546.0
-offset_right = 594.0
-offset_bottom = 590.0
-scene_path = "res://Slotmachine/Scenes/Slotmachine.tscn"
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -105.0
+offset_top = -135.0
+offset_right = 95.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 51
 
 [node name="next_game_button" parent="." instance=ExtResource("3_rkxpo")]
-offset_left = 1082.0
-offset_top = 318.0
-offset_right = 1126.0
-offset_bottom = 362.0
-disabled = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -177.99994
+offset_top = -55.0
+offset_right = -133.99994
+offset_bottom = -11.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(3, 3)
 
-[node name="next_game_button2" parent="." instance=ExtResource("3_rkxpo")]
-offset_left = 35.0
-offset_top = 308.0
-offset_right = 79.0
-offset_bottom = 352.0
-disabled = true
+[node name="previous_game_button" parent="." instance=ExtResource("3_rkxpo")]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 65.0
+offset_top = -62.0
+offset_right = 109.0
+offset_bottom = -18.0
+grow_vertical = 2
+scale = Vector2(3, 3)
 flip_h = true
+
+[node name="ColorRect" type="ColorRect" parent="."]
+process_mode = 4
+visibility_layer = 16385
+material = SubResource("ShaderMaterial_4kyy5")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="pressed" from="start_game" to="." method="load_game"]
+[connection signal="pressed" from="next_game_button" to="." method="right_button_press"]
+[connection signal="pressed" from="previous_game_button" to="." method="left_button_press"]

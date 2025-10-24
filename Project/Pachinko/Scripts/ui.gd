@@ -6,4 +6,3 @@ func set_score(score):
 	
 func set_attempts(attempts):
 	$VBoxContainer/HBoxContainer/Label.text = str(attempts)
-
